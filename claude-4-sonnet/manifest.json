@@ -1,0 +1,24 @@
+{
+    "name": "Banana",
+    "short_name": "Banana",
+    "description": "A minimalist retro 16-bit banana clicker with sounds and visual effects",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#FFD700",
+    "theme_color": "#FFD700",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiNGRkQ3MDAiLz4KPGVsbGlwc2UgY3g9Ijk2IiBjeT0iMTA0IiByeD0iMzIiIHJ5PSI2NCIgZmlsbD0iI0ZGRkY4MCIvPgo8ZWxsaXBzZSBjeD0iOTIiIGN5PSIxMDQiIHJ4PSIyNCIgcnk9IjU2IiBmaWxsPSIjRkZENzAwIi8+CjxlbGxpcHNlIGN4PSI5NiIgY3k9IjEwNCIgcng9IjE2IiByeT0iNDgiIGZpbGw9IiNGRkY4REMiLz4KPGNpcmNsZSBjeD0iOTYiIGN5PSI1NiIgcj0iOCIgZmlsbD0iIzIyOEIyMiIvPgo8L3N2Zz4K",
+            "sizes": "192x192",
+            "type": "image/svg+xml"
+        },
+        {
+            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNjQiIGZpbGw9IiNGRkQ3MDAiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjI3MiIgcng9Ijg0IiByeT0iMTY4IiBmaWxsPSIjRkZGRjgwIi8+CjxlbGxpcHNlIGN4PSIyNDAiIGN5PSIyNzIiIHJ4PSI2NCIgcnk9IjE0OCIgZmlsbD0iI0ZGRDcwMCIvPgo8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjcyIiByeD0iNDIiIHJ5PSIxMjgiIGZpbGw9IiNGRkY4REMiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMTQwIiByPSIyMCIgZmlsbD0iIzIyOEIyMiIvPgo8L3N2Zz4K",
+            "sizes": "512x512",
+            "type": "image/svg+xml"
+        }
+    ],
+    "categories": ["games", "entertainment"],
+    "lang": "en"
+}
