@@ -319,7 +319,7 @@ class EffectsSystem {
         
         // Use textContent for security (prevents XSS)
         const title = document.createElement('div');
-        title.textContent = 'New Banana!';
+        title.textContent = 'New Banana! 🍌';
         
         const subtitle = document.createElement('div');
         subtitle.style.cssText = 'margin-top: 10px; font-size: 10px;';
