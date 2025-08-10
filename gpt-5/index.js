@@ -494,7 +494,7 @@ function drawCopilotRect(x, y, w, h) {
   ctx.fillRect(x, y, w, 8);
   // label
   ctx.fillStyle = '#e7e8ea';
-  ctx.font = 'bold 10px Silkscreen, monospace';
+  ctx.font = '10px Silkscreen, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('COPILOT', Math.round(x + w / 2), Math.round(y + Math.min(h - 10, 14)));
@@ -520,7 +520,7 @@ function drawSonnetRect(x, y, w, h) {
   ctx.fillRect(x, y + h - 8, w, 8);
   // label
   ctx.fillStyle = '#e7e8ea';
-  ctx.font = 'bold 10px Silkscreen, monospace';
+  ctx.font = '10px Silkscreen, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('SONNET', Math.round(x + w / 2), Math.round(y + h - 14));
@@ -623,9 +623,9 @@ function drawStrawberry(x, y, r) {
 function scoreNumber(value, majorPx, minorPx) {
   const major = String(value);
   const minor = '00';
-  ctx.font = `bold ${majorPx}px Silkscreen, monospace`;
+  ctx.font = `${majorPx}px Silkscreen, monospace`;
   const wMajor = ctx.measureText(major).width;
-  ctx.font = `bold ${minorPx}px Silkscreen, monospace`;
+  ctx.font = `${minorPx}px Silkscreen, monospace`;
   const wComma = ctx.measureText(',').width;
   const wMinor = ctx.measureText(minor).width;
   return wMajor + wComma + wMinor;
@@ -660,12 +660,12 @@ function drawScoreNumber(value, x, y, majorPx, minorPx, align = 'left', color = 
   ctx.fillStyle = color;
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  ctx.font = `bold ${majorPx}px Silkscreen, monospace`;
+  ctx.font = `${majorPx}px Silkscreen, monospace`;
   ctx.fillText(major, startX, baselineYMajor);
   const wMajor = ctx.measureText(major).width;
 
   // Draw comma + minor
-  ctx.font = `bold ${minorPx}px Silkscreen, monospace`;
+  ctx.font = `${minorPx}px Silkscreen, monospace`;
   ctx.fillText(',', startX + wMajor, baselineYMinor);
   const wComma = ctx.measureText(',').width;
   ctx.fillText(minor, startX + wMajor + wComma, baselineYMinor);
@@ -674,7 +674,7 @@ function drawScoreNumber(value, x, y, majorPx, minorPx, align = 'left', color = 
 }
 
 function measureTextWithFont(text, px) {
-  ctx.font = `bold ${px}px Silkscreen, monospace`;
+  ctx.font = `${px}px Silkscreen, monospace`;
   return ctx.measureText(String(text)).width;
 }
 
@@ -712,18 +712,18 @@ function drawHud() {
   let cursorX = rectX + paddingX;
   // Gold when current score surpasses best at least once in this run
   ctx.fillStyle = state.newBestAchieved ? '#facc15' : '#e7e8ea';
-  ctx.font = `bold ${scorePx}px Silkscreen, monospace`;
+  ctx.font = `${scorePx}px Silkscreen, monospace`;
   ctx.fillText(String(state.score), cursorX, baseY);
   cursorX += wScore + gap;
 
   // Draw slash
   ctx.fillStyle = '#9aa0a6';
-  ctx.font = `bold ${slashPx}px Silkscreen, monospace`;
+  ctx.font = `${slashPx}px Silkscreen, monospace`;
   ctx.fillText(slash, cursorX, baselineFor(slashPx));
   cursorX += wSlash + gap;
 
   // Draw best (smaller)
-  ctx.font = `bold ${bestPx}px Silkscreen, monospace`;
+  ctx.font = `${bestPx}px Silkscreen, monospace`;
   ctx.fillText(String(state.best), cursorX, baselineFor(bestPx));
 
   if (!state.started) {
@@ -742,7 +742,7 @@ function drawCenterMessage(lines) {
   const paddingX = 16;
   const paddingY = 12;
   const lineHeight = 22;
-  ctx.font = 'bold 16px Silkscreen, monospace';
+  ctx.font = '14px Silkscreen, monospace';
   let maxW = 0;
   for (const l of safeLines) {
     const w = ctx.measureText(l).width;
