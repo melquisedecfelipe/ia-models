@@ -44,6 +44,14 @@
     --z-ui: 100;
     --z-effects: 200;
     --z-modals: 1000;
+    
+    /* Performance optimizations */
+    --gpu-acceleration: translateZ(0);
+    --smooth-animation: cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Security: Maximum safe values */
+    --max-container-width: 100vw;
+    --max-container-height: 100vh;
 }
 
 /* ==========================================================================
@@ -56,11 +64,24 @@
     border-radius: 0 !important;
 }
 
-/* Performance: Reduce paint complexity */
+/* Performance: Reduce paint complexity and GPU acceleration */
 *,
 *::before,
 *::after {
     will-change: auto;
+}
+
+/* Performance: GPU acceleration for key animated elements */
+.click-effect,
+.achievement-popup,
+.banana-counter,
+.click-counter,
+.pixel-banana,
+.pixel-banana-green,
+.pixel-banana-overripe,
+.pixel-banana-rainbow {
+    will-change: transform;
+    transform: var(--gpu-acceleration);
 }
 
 html, body {
@@ -103,7 +124,7 @@ body {
  */
 .counter-display {
     position: fixed;
-    top: var(--spacing-lg);
+    top: 24px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -642,6 +663,86 @@ body {
 }
 
 /* ==========================================================================
+   UPGRADE SYSTEM STYLES
+   ========================================================================== */
+
+/* Upgrades dropdown container */
+.upgrades-dropdown {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    z-index: var(--z-ui);
+}
+
+/* Upgrade toggle button - matches counter style */
+.upgrade-toggle {
+}
+
+/* Dropdown content */
+.upgrades-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #ffffff;
+    border: 3px solid var(--border-color);
+    margin-top: 5px;
+    min-width: 200px;
+}
+
+/* Upgrade buttons */
+.upgrade-button {
+    width: 100%;
+    background: transparent;
+    color: var(--text-color);
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    padding: 12px 15px;
+    font-family: 'Silkscreen', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    text-align: left;
+    display: block;
+}
+
+.upgrade-button:last-child {
+    border-bottom: none;
+}
+
+.upgrade-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Upgrade text styling */
+.upgrade-main-text {
+    margin-bottom: 2px;
+}
+
+.upgrade-cost-text {
+    font-size: 14px;
+}
+
+/* Reset button specific styling */
+.reset-button {
+    width: 100%;
+    background: transparent;
+    color: #8B0000;
+    border: none;
+    padding: 12px 15px;
+    font-family: 'Silkscreen', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    text-align: left;
+    display: block;
+}
+
+.reset-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
    RESPONSIVE DESIGN
    ========================================================================== */
 
@@ -651,7 +752,6 @@ body {
  */
 @media (max-width: 480px) {
     .counter-display {
-        top: 24px;
         gap: var(--spacing-lg);
         font-size: 14px;
     }
