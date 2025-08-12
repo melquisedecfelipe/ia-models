@@ -13,7 +13,7 @@
  */
 const GAME_CONFIG = Object.freeze({
     CLICKS_PER_BANANA: 100,
-    RAINBOW_BANANA_INTERVAL: 1000, // Every 1000 bananas a rainbow appears
+    RAINBOW_BANANA_INTERVAL: 100, // Every 100 bananas a rainbow appears
     SAVE_INTERVAL: 3000,
     EFFECT_DURATION: 1000,
     PULSE_DURATION: 600,
@@ -697,16 +697,14 @@ class UpgradeSystem {
      * Reset the entire game
      */
     resetGame() {
-        if (confirm('Tem certeza que deseja resetar o jogo? Todos os progressos serão perdidos.')) {
-            this.stopAutoClick();
-            this.gameState.reset_game();
-            this.updateUpgradeUI();
-            
-            // Trigger main game UI update to refresh all counters
-            this.onUpgradePurchased?.();
-            
-            console.log('Game reset successfully!');
-        }
+        this.stopAutoClick();
+        this.gameState.reset_game();
+        this.updateUpgradeUI();
+        
+        // Trigger main game UI update to refresh all counters
+        this.onUpgradePurchased?.();
+        
+        console.log('Game reset successfully!');
     }
 
     /**
@@ -1030,6 +1028,8 @@ class EffectsSystem {
         this._activeEffects.clear();
     }
 
+
+
     /**
      * Show achievement popup with banana count
      * @param {number} bananaCount - Current banana count
@@ -1208,6 +1208,8 @@ class BananaClickerGame {
                 // Check if it's a special rainbow banana
                 const isRainbowBanana = this.gameState.bananaCount % GAME_CONFIG.RAINBOW_BANANA_INTERVAL === 0;
                 
+
+                
                 this.effectsSystem.addRandomBanana(isRainbowBanana);
                 this.audioSystem.playBananaSound(isRainbowBanana);
                 this.effectsSystem.showAchievementPopup(this.gameState.bananaCount);
@@ -1330,7 +1332,8 @@ class BananaClickerGame {
 function initializeGame() {
     try {
         console.log('Initializing game...');
-        new BananaClickerGame();
+        const game = new BananaClickerGame();
+        
         console.log('Game initialized successfully');
     } catch (error) {
         console.error('Failed to initialize game:', error);

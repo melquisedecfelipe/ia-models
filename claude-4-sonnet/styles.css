@@ -649,11 +649,16 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .pixel-banana,
     .pixel-banana-green,
-    .pixel-banana-overripe,
-    .pixel-banana-rainbow {
+    .pixel-banana-overripe {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+    
+    /* Keep rainbow banana animation even with reduced motion preference */
+    .pixel-banana-rainbow {
+        animation-duration: 1s !important;
+        animation-iteration-count: infinite !important;
     }
     
     .click-effect,
