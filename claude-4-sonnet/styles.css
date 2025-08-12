@@ -6,6 +6,13 @@
     border-radius: 0 !important;
 }
 
+/* Performance: Reduce paint complexity */
+*,
+*::before,
+*::after {
+    will-change: auto;
+}
+
 html, body {
     height: 100%;
     overflow: hidden;
@@ -103,11 +110,11 @@ body {
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
     background: 
-        /* Cabo verde */
+        /* Green stem */
         linear-gradient(to bottom,
             #2D5016 0%, #2D5016 20%,
             transparent 20%),
-        /* Corpo amarelo */
+        /* Yellow body */
         linear-gradient(to bottom,
             transparent 18%,
             #FFE135 18%, #FFE135 85%,
@@ -151,18 +158,18 @@ body {
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
     background: 
-        /* Cabo verde no topo */
+        /* Green stem at top */
         linear-gradient(to bottom,
             #2D5016 0%, #2D5016 25%,
             transparent 25%),
-        /* Corpo principal amarelo */
+        /* Main yellow body */
         linear-gradient(to bottom,
             transparent 20%,
             #FFE135 20%, #FFE135 80%,
             #E6CC2E 80%, #E6CC2E 88%,
             #D4A828 88%, #D4A828 92%,
             transparent 92%),
-        /* Sombra lateral */
+        /* Side shadow */
         linear-gradient(to right,
             transparent 70%,
             rgba(180, 134, 11, 0.3) 70%, rgba(180, 134, 11, 0.3) 85%,
@@ -183,18 +190,18 @@ body {
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
     background: 
-        /* Cabo verde amarelado no topo */
+        /* Yellowish green stem at top */
         linear-gradient(to bottom,
             #4A5A1A 0%, #4A5A1A 25%,
             transparent 25%),
-        /* Corpo principal verde-lima amarelado */
+        /* Main yellowish lime-green body */
         linear-gradient(to bottom,
             transparent 20%,
             #8FB339 20%, #8FB339 80%,
             #7A9A2E 80%, #7A9A2E 88%,
             #6B8A25 88%, #6B8A25 92%,
             transparent 92%),
-        /* Sombra lateral verde-amarelada */
+        /* Yellowish-green side shadow */
         linear-gradient(to right,
             transparent 70%,
             rgba(106, 138, 37, 0.4) 70%, rgba(106, 138, 37, 0.4) 85%,
@@ -254,9 +261,150 @@ body {
     background: #5A7320;
 }
 
+/* Super ripe banana (brownish) */
+.pixel-banana-overripe {
+    width: 32px;
+    height: 40px;
+    position: absolute;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    background: 
+        /* Brownish green stem at top */
+        linear-gradient(to bottom,
+            #3A2E0A 0%, #3A2E0A 25%,
+            transparent 25%),
+        /* Main brownish body */
+        linear-gradient(to bottom,
+            transparent 20%,
+            #D4A828 20%, #D4A828 40%,
+            #B8860B 40%, #B8860B 65%,
+            #8B6914 65%, #8B6914 80%,
+            #654321 80%, #654321 88%,
+            #4A321C 88%, #4A321C 92%,
+            transparent 92%),
+        /* Darker side shadow */
+        linear-gradient(to right,
+            transparent 70%,
+            rgba(75, 50, 28, 0.5) 70%, rgba(75, 50, 28, 0.5) 85%,
+            transparent 85%);
+    background-size: 8px 40px, 20px 40px, 32px 40px;
+    background-position: 12px 0, 6px 0, 0 0;
+    background-repeat: no-repeat;
+
+    animation: bananaFloat 3s ease-in-out infinite;
+}
+
+.pixel-banana-overripe::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 16px;
+    height: 20px;
+    background: 
+        repeating-linear-gradient(45deg,
+            #654321 0%, #654321 2px,
+            transparent 2px, transparent 4px);
+    opacity: 0.6;
+}
+
+.pixel-banana-overripe::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 8px;
+    width: 16px;
+    height: 4px;
+    background: #4A321C;
+}
+
+
 @keyframes bananaFloat {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Special rainbow banana - appears every 1000 bananas */
+.pixel-banana-rainbow {
+    width: 32px;
+    height: 40px;
+    position: absolute;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    background: 
+        /* Green stem at top */
+        linear-gradient(to bottom,
+            #2D5016 0%, #2D5016 20%,
+            transparent 20%),
+        /* Main body with base gradient */
+        linear-gradient(to bottom,
+            transparent 18%,
+            #FFE135 18%, #FFE135 82%,
+            #E6CC2E 82%, #E6CC2E 90%,
+            transparent 90%);
+    background-size: 8px 40px, 20px 40px;
+    background-position: 12px 0, 6px 0;
+    background-repeat: no-repeat;
+    
+    animation: rainbowBananaFloat 2s ease-in-out infinite, rainbowCycle 1.5s linear infinite;
+    z-index: 60;
+}
+
+.pixel-banana-rainbow::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 8px;
+    width: 16px;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+    background-size: 200% 100%;
+    animation: rainbowSlide 2s linear infinite;
+}
+
+@keyframes rainbowBananaFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
+    50% { transform: translateY(-15px) rotate(5deg) scale(1.1); }
+}
+
+@keyframes rainbowCycle {
+    0% { 
+        filter: hue-rotate(0deg) brightness(1.2);
+    }
+    14% { 
+        filter: hue-rotate(45deg) brightness(1.2);
+    }
+    28% { 
+        filter: hue-rotate(90deg) brightness(1.2);
+    }
+    42% { 
+        filter: hue-rotate(135deg) brightness(1.2);
+    }
+    57% { 
+        filter: hue-rotate(180deg) brightness(1.2);
+    }
+    71% { 
+        filter: hue-rotate(225deg) brightness(1.2);
+    }
+    85% { 
+        filter: hue-rotate(270deg) brightness(1.2);
+    }
+    100% { 
+        filter: hue-rotate(360deg) brightness(1.2);
+    }
+}
+
+@keyframes rainbowShimmer {
+    0% { opacity: 0.4; transform: translateX(-5px); }
+    100% { opacity: 0.8; transform: translateX(5px); }
+}
+
+@keyframes rainbowSlide {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
 }
 
 /* Container for random bananas */
@@ -351,6 +499,51 @@ body {
     }
 }
 
+/* Special popup for rainbow banana */
+.rainbow-achievement-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(45deg, 
+        #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+    background-size: 300% 300%;
+    color: #FFFFFF;
+    padding: 25px 30px;
+    border: 4px solid #FFFFFF;
+    font-size: 14px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    z-index: 1001;
+    animation: rainbowAchievementAppear 4s ease-in-out forwards, 
+               rainbowBackgroundShift 2s linear infinite;
+}
+
+@keyframes rainbowAchievementAppear {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    20% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(0deg);
+        opacity: 1;
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+}
+
+@keyframes rainbowBackgroundShift {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
 /* Pulse effect when clicking */
 .pulse-effect {
     position: fixed;
@@ -375,6 +568,26 @@ body {
     100% {
         transform: scale(3);
         opacity: 0;
+    }
+}
+
+/* Performance: Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .pixel-banana,
+    .pixel-banana-green,
+    .pixel-banana-overripe,
+    .pixel-banana-rainbow {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .click-effect,
+    .pulse-effect,
+    .achievement-popup,
+    .rainbow-achievement-popup {
+        animation: none !important;
+        transition: none !important;
     }
 }
 
@@ -403,6 +616,16 @@ body {
         width: 28px;
         height: 36px;
     }
+    
+    .pixel-banana-rainbow {
+        width: 28px;
+        height: 36px;
+    }
+    
+    .pixel-banana-overripe {
+        width: 28px;
+        height: 36px;
+    }
 }
 
 @media (max-width: 320px) {
@@ -417,6 +640,16 @@ body {
     }
     
     .pixel-banana {
+        width: 24px;
+        height: 32px;
+    }
+    
+    .pixel-banana-rainbow {
+        width: 24px;
+        height: 32px;
+    }
+    
+    .pixel-banana-overripe {
         width: 24px;
         height: 32px;
     }
