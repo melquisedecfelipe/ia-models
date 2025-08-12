@@ -1,4 +1,54 @@
-/* Reset and base settings */
+/**
+ * Banana Clicker Game - Optimized Stylesheet
+ * Refactored for performance, maintainability, and reduced duplication
+ * Following modern CSS best practices and DRY principles
+ */
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES (CSS Variables)
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --primary-bg: #FFD700;
+    --text-color: #000000;
+    --border-color: #2C1810;
+    --shadow-color: rgba(44, 24, 16, 0.3);
+    --banana-yellow: #FFE135;
+    --banana-yellow-dark: #E6CC2E;
+    --banana-tip: #D4A828;
+    --stem-green: #2D5016;
+    
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 10px;
+    --spacing-md: 15px;
+    --spacing-lg: 20px;
+    --spacing-xl: 30px;
+    
+    /* Banana Dimensions */
+    --banana-width: 32px;
+    --banana-height: 40px;
+    --banana-small-width: 12px;
+    --banana-small-height: 16px;
+    
+    /* Animation Timings */
+    --animation-fast: 0.3s;
+    --animation-medium: 0.8s;
+    --animation-slow: 2s;
+    
+    /* Z-Index Scale */
+    --z-background: 0;
+    --z-clickable: 10;
+    --z-bananas: 50;
+    --z-rainbow-banana: 60;
+    --z-ui: 100;
+    --z-effects: 200;
+    --z-modals: 1000;
+}
+
+/* ==========================================================================
+   RESET AND BASE STYLES
+   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -18,10 +68,14 @@ html, body {
     overflow: hidden;
 }
 
+/**
+ * Base body styles with performance optimizations
+ * Includes touch handling and user selection controls
+ */
 body {
     font-family: "Silkscreen", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    background: #FFD700;
-    color: #000000;
+    background: var(--primary-bg);
+    color: var(--text-color);
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
@@ -33,78 +87,98 @@ body {
     position: relative;
 }
 
-/* Top counter */
+/* ==========================================================================
+   REUSABLE BASE CLASSES
+   ========================================================================== */
+
+/* Base classes removed - properties applied directly to elements for better performance */
+
+/* ==========================================================================
+   UI COMPONENTS
+   ========================================================================== */
+
+/**
+ * Top counter display with flex layout
+ * Responsive design with CSS custom properties
+ */
 .counter-display {
     position: fixed;
-    top: 20px;
+    top: var(--spacing-lg);
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 30px;
-    z-index: 100;
+    gap: var(--spacing-xl);
+    z-index: var(--z-ui);
     font-size: 16px;
 }
 
-.click-counter, .banana-counter {
-    background: rgba(44, 24, 16, 0.3);
-    border: 3px solid #2C1810;
-    padding: 10px 15px;
+.click-counter, 
+.banana-counter {
+    background: var(--shadow-color);
+    border: 3px solid var(--border-color);
+    padding: var(--spacing-sm) var(--spacing-md);
     backdrop-filter: blur(5px);
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: #000000;
+    gap: var(--spacing-xs);
+    color: var(--text-color);
 }
 
-.banana-counter {
-    align-items: center;
-}
-
-/* Minimalist progress bar */
+/**
+ * Progress bar component with smooth transitions
+ * Minimalist design following game aesthetic
+ */
 .progress-container {
     position: fixed;
     bottom: 48px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 100;
+    z-index: var(--z-ui);
     text-align: center;
 }
 
 .progress-bar {
     width: 200px;
     height: 8px;
-    background: rgba(44, 24, 16, 0.3);
-    border: 2px solid #2C1810;
+    background: var(--shadow-color);
+    border: 2px solid var(--border-color);
     overflow: hidden;
-    margin-bottom: 8px;
+    margin-bottom: var(--spacing-xs);
 }
 
 .progress-fill {
     height: 100%;
-    background: #2C1810;
+    background: var(--border-color);
     width: 0%;
-    transition: width 0.3s ease;
+    transition: width var(--animation-fast) ease;
 }
 
 .progress-text {
     font-size: 10px;
-    color: #000000;
+    color: var(--text-color);
 }
 
 .footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 10px;
-  position: fixed;
-  bottom: 12px;
-  width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    position: fixed;
+    bottom: 12px;
+    width: 100%;
 }
 
-/* Banana pixel art style Steam */
+/* ==========================================================================
+   BANANA ELEMENTS
+   ========================================================================== */
+
+/**
+ * Small banana icon for UI elements
+ * Used in counters and other interface components
+ */
 .pixel-banana-small {
-    width: 12px;
-    height: 16px;
+    width: var(--banana-small-width);
+    height: var(--banana-small-height);
     position: relative;
     image-rendering: pixelated;
     image-rendering: -moz-crisp-edges;
@@ -112,13 +186,13 @@ body {
     background: 
         /* Green stem */
         linear-gradient(to bottom,
-            #2D5016 0%, #2D5016 20%,
+            var(--stem-green) 0%, var(--stem-green) 20%,
             transparent 20%),
         /* Yellow body */
         linear-gradient(to bottom,
             transparent 18%,
-            #FFE135 18%, #FFE135 85%,
-            #E6CC2E 85%, #E6CC2E 90%,
+            var(--banana-yellow) 18%, var(--banana-yellow) 85%,
+            var(--banana-yellow-dark) 85%, var(--banana-yellow-dark) 90%,
             transparent 90%);
     background-size: 4px 16px, 8px 16px;
     background-position: 4px 0, 2px 0;
@@ -146,28 +220,34 @@ body {
     left: 3px;
     width: 6px;
     height: 2px;
-    background: #D4A828;
+    background: var(--banana-tip);
 }
 
-/* Large banana style Steam */
+/**
+ * Standard yellow banana
+ * Base banana type with classic yellow coloring
+ */
 .pixel-banana {
-    width: 32px;
-    height: 40px;
+    /* Apply base banana styles */
     position: absolute;
     image-rendering: pixelated;
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
+    width: var(--banana-width);
+    height: var(--banana-height);
+    contain: layout style paint;
+    
     background: 
         /* Green stem at top */
         linear-gradient(to bottom,
-            #2D5016 0%, #2D5016 25%,
+            var(--stem-green) 0%, var(--stem-green) 25%,
             transparent 25%),
         /* Main yellow body */
         linear-gradient(to bottom,
             transparent 20%,
-            #FFE135 20%, #FFE135 80%,
-            #E6CC2E 80%, #E6CC2E 88%,
-            #D4A828 88%, #D4A828 92%,
+            var(--banana-yellow) 20%, var(--banana-yellow) 80%,
+            var(--banana-yellow-dark) 80%, var(--banana-yellow-dark) 88%,
+            var(--banana-tip) 88%, var(--banana-tip) 92%,
             transparent 92%),
         /* Side shadow */
         linear-gradient(to right,
@@ -177,18 +257,46 @@ body {
     background-size: 8px 40px, 20px 40px, 32px 40px;
     background-position: 12px 0, 6px 0, 0 0;
     background-repeat: no-repeat;
-
-    animation: bananaFloat 3s ease-in-out infinite;
 }
 
-/* Green banana style (unripe) */
+.pixel-banana::before {
+    content: '';
+    position: absolute;
+    top: var(--spacing-xs);
+    left: var(--spacing-xs);
+    width: 16px;
+    height: 20px;
+    background: 
+        repeating-linear-gradient(45deg,
+            #B8860B 0%, #B8860B 2px,
+            transparent 2px, transparent 4px);
+    opacity: 0.3;
+}
+
+.pixel-banana::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: var(--spacing-xs);
+    width: 16px;
+    height: 4px;
+    background: #CC9900;
+}
+
+/**
+ * Green unripe banana variant
+ * Yellowish-green coloring with adjusted opacity
+ */
 .pixel-banana-green {
-    width: 32px;
-    height: 40px;
+    /* Apply base banana styles */
     position: absolute;
     image-rendering: pixelated;
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
+    width: var(--banana-width);
+    height: var(--banana-height);
+    contain: layout style paint;
+    
     background: 
         /* Yellowish green stem at top */
         linear-gradient(to bottom,
@@ -209,39 +317,13 @@ body {
     background-size: 8px 40px, 20px 40px, 32px 40px;
     background-position: 12px 0, 6px 0, 0 0;
     background-repeat: no-repeat;
-
-    animation: bananaFloat 3s ease-in-out infinite;
-}
-
-.pixel-banana::before {
-    content: '';
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    width: 16px;
-    height: 20px;
-    background: 
-        repeating-linear-gradient(45deg,
-            #B8860B 0%, #B8860B 2px,
-            transparent 2px, transparent 4px);
-    opacity: 0.3;
-}
-
-.pixel-banana::after {
-    content: '';
-    position: absolute;
-    bottom: 3px;
-    left: 8px;
-    width: 16px;
-    height: 4px;
-    background: #CC9900;
 }
 
 .pixel-banana-green::before {
     content: '';
     position: absolute;
-    top: 8px;
-    left: 8px;
+    top: var(--spacing-xs);
+    left: var(--spacing-xs);
     width: 16px;
     height: 20px;
     background: 
@@ -255,20 +337,26 @@ body {
     content: '';
     position: absolute;
     bottom: 3px;
-    left: 8px;
+    left: var(--spacing-xs);
     width: 16px;
     height: 4px;
     background: #5A7320;
 }
 
-/* Super ripe banana (brownish) */
+/**
+ * Overripe brown banana variant
+ * Brown coloring indicating ripeness
+ */
 .pixel-banana-overripe {
-    width: 32px;
-    height: 40px;
+    /* Apply base banana styles */
     position: absolute;
     image-rendering: pixelated;
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
+    width: var(--banana-width);
+    height: var(--banana-height);
+    contain: layout style paint;
+    
     background: 
         /* Brownish green stem at top */
         linear-gradient(to bottom,
@@ -277,7 +365,7 @@ body {
         /* Main brownish body */
         linear-gradient(to bottom,
             transparent 20%,
-            #D4A828 20%, #D4A828 40%,
+            var(--banana-tip) 20%, var(--banana-tip) 40%,
             #B8860B 40%, #B8860B 65%,
             #8B6914 65%, #8B6914 80%,
             #654321 80%, #654321 88%,
@@ -291,15 +379,13 @@ body {
     background-size: 8px 40px, 20px 40px, 32px 40px;
     background-position: 12px 0, 6px 0, 0 0;
     background-repeat: no-repeat;
-
-    animation: bananaFloat 3s ease-in-out infinite;
 }
 
 .pixel-banana-overripe::before {
     content: '';
     position: absolute;
-    top: 8px;
-    left: 8px;
+    top: var(--spacing-xs);
+    left: var(--spacing-xs);
     width: 16px;
     height: 20px;
     background: 
@@ -313,114 +399,78 @@ body {
     content: '';
     position: absolute;
     bottom: 3px;
-    left: 8px;
+    left: var(--spacing-xs);
     width: 16px;
     height: 4px;
     background: #4A321C;
 }
 
-
-@keyframes bananaFloat {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-10px) rotate(5deg); }
-}
-
-/* Special rainbow banana - appears every 1000 bananas */
+/**
+ * Special rainbow banana with animated effects
+ * Appears every X bananas with unique animations
+ */
 .pixel-banana-rainbow {
-    width: 32px;
-    height: 40px;
+    /* Apply base banana styles */
     position: absolute;
     image-rendering: pixelated;
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
+    width: var(--banana-width);
+    height: var(--banana-height);
+    contain: layout style paint;
+    
     background: 
         /* Green stem at top */
         linear-gradient(to bottom,
-            #2D5016 0%, #2D5016 20%,
+            var(--stem-green) 0%, var(--stem-green) 20%,
             transparent 20%),
         /* Main body with base gradient */
         linear-gradient(to bottom,
             transparent 18%,
-            #FFE135 18%, #FFE135 82%,
-            #E6CC2E 82%, #E6CC2E 90%,
+            var(--banana-yellow) 18%, var(--banana-yellow) 82%,
+            var(--banana-yellow-dark) 82%, var(--banana-yellow-dark) 90%,
             transparent 90%);
     background-size: 8px 40px, 20px 40px;
     background-position: 12px 0, 6px 0;
     background-repeat: no-repeat;
     
-    animation: rainbowBananaFloat 2s ease-in-out infinite, rainbowCycle 1.5s linear infinite;
-    z-index: 60;
+    animation: bananaFloat var(--animation-slow) ease-in-out infinite, 
+               rainbowCycle 1.5s linear infinite;
+    z-index: var(--z-rainbow-banana);
 }
 
 .pixel-banana-rainbow::after {
     content: '';
     position: absolute;
     bottom: 3px;
-    left: 8px;
+    left: var(--spacing-xs);
     width: 16px;
     height: 4px;
     background: linear-gradient(90deg, 
         #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
     background-size: 200% 100%;
-    animation: rainbowSlide 2s linear infinite;
+    animation: rainbowSlide var(--animation-slow) linear infinite;
 }
 
-@keyframes rainbowBananaFloat {
-    0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
-    50% { transform: translateY(-15px) rotate(5deg) scale(1.1); }
-}
+/* Base classes are now applied directly to each banana type for better maintainability */
 
-@keyframes rainbowCycle {
-    0% { 
-        filter: hue-rotate(0deg) brightness(1.2);
-    }
-    14% { 
-        filter: hue-rotate(45deg) brightness(1.2);
-    }
-    28% { 
-        filter: hue-rotate(90deg) brightness(1.2);
-    }
-    42% { 
-        filter: hue-rotate(135deg) brightness(1.2);
-    }
-    57% { 
-        filter: hue-rotate(180deg) brightness(1.2);
-    }
-    71% { 
-        filter: hue-rotate(225deg) brightness(1.2);
-    }
-    85% { 
-        filter: hue-rotate(270deg) brightness(1.2);
-    }
-    100% { 
-        filter: hue-rotate(360deg) brightness(1.2);
-    }
-}
+/* ==========================================================================
+   ANIMATIONS AND KEYFRAMES
+   ========================================================================== */
 
-@keyframes rainbowShimmer {
-    0% { opacity: 0.4; transform: translateX(-5px); }
-    100% { opacity: 0.8; transform: translateX(5px); }
-}
+/**
+ * Consolidated animation definitions
+ * Organized by purpose and reusability
+ */
 
-@keyframes rainbowSlide {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 200% 0%; }
-}
-
-/* Container for random bananas */
-.bananas-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 50;
-}
-
-.bananas-container .pixel-banana {
-    pointer-events: none;
-    animation: bananaAppear 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+/* Banana movement animations */
+@keyframes bananaFloat {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg); 
+    }
+    50% { 
+        transform: translateY(-10px) rotate(5deg); 
+    }
 }
 
 @keyframes bananaAppear {
@@ -434,25 +484,24 @@ body {
     }
 }
 
-/* Click effects */
-.effects-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 200;
+/* Rainbow banana specific animations */
+@keyframes rainbowCycle {
+    0%   { filter: hue-rotate(0deg) brightness(1.2); }
+    14%  { filter: hue-rotate(45deg) brightness(1.2); }
+    28%  { filter: hue-rotate(90deg) brightness(1.2); }
+    42%  { filter: hue-rotate(135deg) brightness(1.2); }
+    57%  { filter: hue-rotate(180deg) brightness(1.2); }
+    71%  { filter: hue-rotate(225deg) brightness(1.2); }
+    85%  { filter: hue-rotate(270deg) brightness(1.2); }
+    100% { filter: hue-rotate(360deg) brightness(1.2); }
 }
 
-.click-effect {
-    position: absolute;
-    font-size: 20px;
-    color: #000000;
-    animation: clickEffect 1s ease-out forwards;
-    pointer-events: none;
+@keyframes rainbowSlide {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
 }
 
+/* UI effect animations */
 @keyframes clickEffect {
     0% {
         transform: scale(0.5) translateY(0);
@@ -464,87 +513,93 @@ body {
     }
 }
 
-/* Achievement effect */
+@keyframes achievementAppear {
+    0%   { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    15%  { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    85%  { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}
+
+@keyframes pulseEffect {
+    0%   { transform: scale(0); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes patternShift {
+    0%   { background-position: 0 0, 20px 20px; }
+    100% { background-position: 60px 60px, 40px 40px; }
+}
+
+/* ==========================================================================
+   GAME CONTAINERS AND EFFECTS
+   ========================================================================== */
+
+/**
+ * Container for spawned bananas
+ * Full viewport coverage with optimized z-indexing
+ */
+.bananas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: var(--z-bananas);
+}
+
+.bananas-container .pixel-banana,
+.bananas-container .pixel-banana-green,
+.bananas-container .pixel-banana-overripe {
+    pointer-events: none;
+    animation: bananaAppear var(--animation-medium) cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/**
+ * Effects container for click animations
+ * Positioned above all game elements
+ */
+.effects-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: var(--z-effects);
+}
+
+.click-effect {
+    position: absolute;
+    font-size: 20px;
+    color: var(--text-color);
+    animation: clickEffect 1s ease-out forwards;
+    pointer-events: none;
+}
+
+/**
+ * Achievement popup modal
+ * Centered with smooth scaling animation
+ */
 .achievement-popup {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background: #FFFFFF;
-    color: #000000;
-    padding: 20px;
-    border: 3px solid #000000;
+    color: var(--text-color);
+    padding: var(--spacing-lg);
+    border: 3px solid var(--text-color);
     font-size: 12px;
     text-align: center;
-    z-index: 1000;
+    z-index: var(--z-modals);
     animation: achievementAppear 2.5s ease-in-out forwards;
 }
 
-@keyframes achievementAppear {
-    0% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 0;
-    }
-    15% {
-        transform: translate(-50%, -50%) scale(1.2);
-        opacity: 1;
-    }
-    85% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 0;
-    }
-}
-
-/* Special popup for rainbow banana */
-.rainbow-achievement-popup {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: linear-gradient(45deg, 
-        #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
-    background-size: 300% 300%;
-    color: #FFFFFF;
-    padding: 25px 30px;
-    border: 4px solid #FFFFFF;
-    font-size: 14px;
-    text-align: center;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-    z-index: 1001;
-    animation: rainbowAchievementAppear 4s ease-in-out forwards, 
-               rainbowBackgroundShift 2s linear infinite;
-}
-
-@keyframes rainbowAchievementAppear {
-    0% {
-        transform: translate(-50%, -50%) scale(0) rotate(180deg);
-        opacity: 0;
-    }
-    20% {
-        transform: translate(-50%, -50%) scale(1.3) rotate(0deg);
-        opacity: 1;
-    }
-    80% {
-        transform: translate(-50%, -50%) scale(1) rotate(0deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(0) rotate(-180deg);
-        opacity: 0;
-    }
-}
-
-@keyframes rainbowBackgroundShift {
-    0% { background-position: 0% 0%; }
-    50% { background-position: 100% 100%; }
-    100% { background-position: 0% 0%; }
-}
-
-/* Pulse effect when clicking */
+/**
+ * Full-screen pulse effect on click
+ * Uses CSS custom properties for dynamic positioning
+ */
 .pulse-effect {
     position: fixed;
     top: 0;
@@ -560,18 +615,14 @@ body {
     animation: pulseEffect 0.6s ease-out forwards;
 }
 
-@keyframes pulseEffect {
-    0% {
-        transform: scale(0);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(3);
-        opacity: 0;
-    }
-}
+/* ==========================================================================
+   ACCESSIBILITY AND PERFORMANCE
+   ========================================================================== */
 
-/* Performance: Reduce motion for users who prefer it */
+/**
+ * Accessibility: Reduce motion for users who prefer it
+ * Improves user experience for motion-sensitive users
+ */
 @media (prefers-reduced-motion: reduce) {
     .pixel-banana,
     .pixel-banana-green,
@@ -584,23 +635,30 @@ body {
     
     .click-effect,
     .pulse-effect,
-    .achievement-popup,
-    .rainbow-achievement-popup {
+    .achievement-popup {
         animation: none !important;
         transition: none !important;
     }
 }
 
-/* Responsiveness */
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+/**
+ * Mobile optimizations (480px and below)
+ * Consolidated responsive rules for better maintainability
+ */
 @media (max-width: 480px) {
     .counter-display {
         top: 24px;
-        gap: 20px;
+        gap: var(--spacing-lg);
         font-size: 14px;
     }
     
-    .click-counter, .banana-counter {
-        padding: 8px 12px;
+    .click-counter, 
+    .banana-counter {
+        padding: var(--spacing-xs) 12px;
     }
     
     .progress-bar {
@@ -612,26 +670,23 @@ body {
         font-size: 8px;
     }
     
-    .pixel-banana {
-        width: 28px;
-        height: 36px;
-    }
-    
-    .pixel-banana-rainbow {
-        width: 28px;
-        height: 36px;
-    }
-    
+    /* Unified mobile banana sizing */
+    .pixel-banana,
+    .pixel-banana-green,
     .pixel-banana-overripe {
         width: 28px;
         height: 36px;
     }
 }
 
+/**
+ * Small mobile optimizations (320px and below)
+ * Additional adjustments for very small screens
+ */
 @media (max-width: 320px) {
     .counter-display {
         flex-direction: column;
-        gap: 10px;
+        gap: var(--spacing-sm);
         font-size: 12px;
     }
     
@@ -639,23 +694,23 @@ body {
         width: 120px;
     }
     
-    .pixel-banana {
-        width: 24px;
-        height: 32px;
-    }
-    
-    .pixel-banana-rainbow {
-        width: 24px;
-        height: 32px;
-    }
-    
+    /* Smaller banana sizing for tiny screens */
+    .pixel-banana,
+    .pixel-banana-rainbow,
     .pixel-banana-overripe {
         width: 24px;
         height: 32px;
     }
 }
 
-/* Full screen clickable effect */
+/* ==========================================================================
+   BACKGROUND ELEMENTS
+   ========================================================================== */
+
+/**
+ * Full screen clickable overlay
+ * Enables clicking anywhere on the screen
+ */
 body::before {
     content: '';
     position: fixed;
@@ -663,11 +718,14 @@ body::before {
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: 10;
+    z-index: var(--z-clickable);
     cursor: pointer;
 }
 
-/* Slight pattern on the background */
+/**
+ * Subtle background pattern animation
+ * Adds visual interest without being distracting
+ */
 body::after {
     content: '';
     position: fixed;
@@ -680,11 +738,6 @@ body::after {
         radial-gradient(circle at 75% 75%, rgba(184, 134, 11, 0.05) 1px, transparent 1px);
     background-size: 60px 60px, 40px 40px;
     animation: patternShift 30s linear infinite;
-    z-index: 0;
+    z-index: var(--z-background);
     pointer-events: none;
-}
-
-@keyframes patternShift {
-    0% { background-position: 0 0, 20px 20px; }
-    100% { background-position: 60px 60px, 40px 40px; }
 }

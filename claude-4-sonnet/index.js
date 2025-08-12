@@ -17,7 +17,6 @@ const GAME_CONFIG = Object.freeze({
     EFFECT_DURATION: 1000,
     PULSE_DURATION: 600,
     ACHIEVEMENT_DURATION: 2500,
-    RAINBOW_ACHIEVEMENT_DURATION: 4000,
     AUDIO_FREQUENCIES: Object.freeze([440, 554, 659, 880]), // A4, C#5, E5, A5
     RAINBOW_AUDIO_FREQUENCIES: Object.freeze([523, 587, 659, 698, 784, 880, 988]), // C5, D5, E5, F5, G5, A5, B5
     BASE_CLICK_FREQUENCY: 600,
@@ -443,30 +442,27 @@ class EffectsSystem {
     /**
      * Show achievement popup with banana count
      * @param {number} bananaCount - Current banana count
-     * @param {boolean} isRainbow - If true, shows special rainbow popup
      */
-    showAchievementPopup(bananaCount, isRainbow = false) {
+    showAchievementPopup(bananaCount) {
         const popup = document.createElement('div');
-        popup.className = isRainbow ? 'rainbow-achievement-popup' : 'achievement-popup';
+        popup.className = 'achievement-popup';
         
         // Use textContent for security (prevents XSS)
         const title = document.createElement('div');
-        title.textContent = isRainbow ? 'RAINBOW BANANA! 🍌' : 'New Banana! 🍌';
+        title.textContent = 'New Banana! 🍌';
         
         const subtitle = document.createElement('div');
         subtitle.style.cssText = 'margin-top: 10px; font-size: 10px;';
         // Security: Sanitize banana count to prevent injection
         const safeBananaCount = Math.max(0, Math.floor(Number(bananaCount) || 0));
-        subtitle.textContent = isRainbow ? 
-            `Special! Total: ${safeBananaCount}` : 
-            `Total: ${safeBananaCount}`;
+        subtitle.textContent = `Total: ${safeBananaCount}`;
         
         popup.appendChild(title);
         popup.appendChild(subtitle);
         
         document.body.appendChild(popup);
         
-        const duration = isRainbow ? GAME_CONFIG.RAINBOW_ACHIEVEMENT_DURATION : GAME_CONFIG.ACHIEVEMENT_DURATION;
+        const duration = GAME_CONFIG.ACHIEVEMENT_DURATION;
         setTimeout(() => {
             if (document.body.contains(popup)) {
                 document.body.removeChild(popup);
@@ -567,7 +563,7 @@ class BananaClickerGame {
                 
                 this.effectsSystem.addRandomBanana(isRainbowBanana);
                 this.audioSystem.playBananaSound(isRainbowBanana);
-                this.effectsSystem.showAchievementPopup(this.gameState.bananaCount, isRainbowBanana);
+                this.effectsSystem.showAchievementPopup(this.gameState.bananaCount);
             }
         }
         
