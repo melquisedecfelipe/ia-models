@@ -224,6 +224,46 @@ const parallax = {
 
 let bgOffset = { stars: 0, hills: 0, clouds: 0, bushes: 0 };
 
+// --------------------------------------
+// Brand theming (colors for Copilot/Sonnet)
+// --------------------------------------
+/**
+ * Reads a CSS custom property from :root. Falls back to the provided default
+ * if the property is not set or resolves to an empty string.
+ * Kept tiny and dependency-free; evaluated once at module init for performance.
+ * @param {string} name - CSS variable name (e.g., '--brand-copilot-panel').
+ * @param {string} fallback - Color fallback (hex/rgb/hsl) when var is missing.
+ * @returns {string}
+ */
+function getCssVar(name, fallback) {
+  try {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name);
+    const trimmed = value == null ? '' : String(value).trim();
+    return trimmed === '' ? fallback : trimmed;
+  } catch {
+    return fallback;
+  }
+}
+
+// Centralized brand palette. Override by defining the CSS variables below
+// in `:root` (e.g., in gpt-5/styles.css). If not set, sensible defaults are used.
+const BRAND = {
+  copilot: {
+    panel:  getCssVar('--brand-copilot-panel',  '#24104f'),
+    stripe: getCssVar('--brand-copilot-stripe', '#5b21b6'),
+    header: getCssVar('--brand-copilot-header', '#7c3aed'),
+    label:  getCssVar('--brand-copilot-label',  '#e7e8ea'),
+    border: getCssVar('--brand-copilot-border', '#34107f'),
+  },
+  sonnet: {
+    panel:  getCssVar('--brand-sonnet-panel',  '#3a1d09'),
+    dot:    getCssVar('--brand-sonnet-dot',    '#f59e0b'),
+    footer: getCssVar('--brand-sonnet-footer', '#d97706'),
+    label:  getCssVar('--brand-sonnet-label',  '#fff7ed'),
+    border: getCssVar('--brand-sonnet-border', '#4a2f0e'),
+  },
+};
+
 // Controls
 /** Handles a single flap input depending on the current game state. */
 function flap() {
@@ -480,52 +520,76 @@ function drawBackground() {
   ctx.fillRect(0, groundY - 2, GAME_WIDTH, 2);
 }
 
+/**
+ * Draws a brand-themed Copilot block.
+ * Colors come from BRAND.copilot (overridable via CSS variables).
+ * @param {number} x
+ * @param {number} y
+ * @param {number} w
+ * @param {number} h
+ */
 function drawCopilotRect(x, y, w, h) {
-  // Copilot block: purple panel with stripes and label
-  ctx.fillStyle = '#1d1147';
+  // Main panel
+  ctx.fillStyle = BRAND.copilot.panel; // brand-aware panel color
   ctx.fillRect(x, y, w, h);
-  // stripes
-  ctx.fillStyle = '#4c1d95';
+
+  // Stripes
+  ctx.fillStyle = BRAND.copilot.stripe;
   for (let yy = y + 10; yy < y + h - 6; yy += 12) {
     ctx.fillRect(x + 4, yy, w - 8, 3);
   }
-  // header
-  ctx.fillStyle = '#6d28d9';
+
+  // Header bar
+  ctx.fillStyle = BRAND.copilot.header;
   ctx.fillRect(x, y, w, 8);
-  // label
-  ctx.fillStyle = '#e7e8ea';
+
+  // Label
+  ctx.fillStyle = BRAND.copilot.label;
   ctx.font = '10px Silkscreen, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('COPILOT', Math.round(x + w / 2), Math.round(y + Math.min(h - 10, 14)));
-  // border
-  ctx.fillStyle = '#2a1566';
+
+  // Borders
+  ctx.fillStyle = BRAND.copilot.border;
   ctx.fillRect(x, y, 2, h);
   ctx.fillRect(x + w - 2, y, 2, h);
 }
 
+/**
+ * Draws a brand-themed Sonnet block.
+ * Colors come from BRAND.sonnet (overridable via CSS variables).
+ * @param {number} x
+ * @param {number} y
+ * @param {number} w
+ * @param {number} h
+ */
 function drawSonnetRect(x, y, w, h) {
-  // Sonnet block: amber/orange panel with a sieve pattern and label
-  ctx.fillStyle = '#3a1d09';
+  // Main panel
+  ctx.fillStyle = BRAND.sonnet.panel; // brand-aware panel color
   ctx.fillRect(x, y, w, h);
-  // sieve dots
-  ctx.fillStyle = '#d97706';
+
+  // Sieve dots pattern
+  ctx.fillStyle = BRAND.sonnet.dot;
   for (let yy = y + 8; yy < y + h - 10; yy += 12) {
     for (let xx = x + 6; xx < x + w - 6; xx += 12) {
       ctx.fillRect(xx, yy, 2, 2);
     }
   }
-  // footer
-  ctx.fillStyle = '#b45309';
+
+  // Footer bar
+  ctx.fillStyle = BRAND.sonnet.footer;
   ctx.fillRect(x, y + h - 8, w, 8);
-  // label
-  ctx.fillStyle = '#e7e8ea';
+
+  // Label
+  ctx.fillStyle = BRAND.sonnet.label;
   ctx.font = '10px Silkscreen, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('SONNET', Math.round(x + w / 2), Math.round(y + h - 14));
-  // border
-  ctx.fillStyle = '#4a240c';
+
+  // Borders
+  ctx.fillStyle = BRAND.sonnet.border;
   ctx.fillRect(x, y, 2, h);
   ctx.fillRect(x + w - 2, y, 2, h);
 }
